@@ -1,0 +1,310 @@
+{
+  "schemaVersion": "1.0",
+  "workflowSteps": [
+    {
+      "id": "SupportTicketWebhook",
+      "stepType": "WebhookTrigger",
+      "label": "Support Ticket Submitted",
+      "props": {
+        "path": "tickets/created",
+        "method": "POST",
+        "authMode": "None",
+        "responseMode": "Immediate",
+        "responseCode": 202,
+        "responseBody": "{ \"message\": \"Ticket submitted for AI assignment.\" }",
+        "payloadSchema": [
+          {
+            "name": "ticketId",
+            "label": "Ticket ID",
+            "type": "TextBox",
+            "required": true
+          },
+          {
+            "name": "customerName",
+            "label": "Customer name",
+            "type": "TextBox",
+            "required": true
+          },
+          {
+            "name": "email",
+            "label": "Customer email",
+            "type": "Email",
+            "required": true
+          },
+          {
+            "name": "query",
+            "label": "Query",
+            "type": "TextArea",
+            "required": true
+          },
+          {
+            "name": "productTeam",
+            "label": "Product team",
+            "type": "TextBox",
+            "required": true
+          }
+        ]
+      },
+      "customProps": {},
+      "position": {
+        "x": 297.42935422862143,
+        "y": 303.25276857730046
+      },
+      "size": {
+        "width": 280,
+        "height": 90
+      }
+    },
+    {
+      "id": "GetAvailableEngineers",
+      "stepType": "Custom",
+      "label": "Get Available Engineers",
+      "customStepId": "get-available-engineers",
+      "props": {
+        "actionType": "postgres.getAvailableEngineers",
+        "productTeam": "{{$.nodes[\"SupportTicketWebhook\"].response.productTeam}}"
+      },
+      "customProps": {},
+      "position": {
+        "x": 627.2861255898383,
+        "y": 302.5326974420032
+      },
+      "size": {
+        "width": 280,
+        "height": 90
+      },
+      "errorHandling": {
+        "retryPolicy": {
+          "enabled": true,
+          "maxAttempts": 4,
+          "delayMs": 400
+        }
+      }
+    },
+    {
+      "id": "SelectEngineerAI",
+      "stepType": "AI",
+      "label": "Select Best Engineer",
+      "props": {
+        "provider": "",
+        "model": "",
+        "systemPrompt": "You assign support tickets to engineers. Compare the customer query with engineer expertise and skill level. Choose exactly one engineer from the available engineers list in the prompt, and copy that engineer's id and engineerName exactly. Never invent an engineer. Return strict JSON only with keys engineerId and engineerName. Do not include markdown or explanation.",
+        "prompt": "Product team: {{$.nodes[\"SupportTicketWebhook\"].response.productTeam}}\nCustomer query: {{$.nodes[\"SupportTicketWebhook\"].response.query}}\nAvailable engineers (choose engineerId and engineerName only from this list): ",
+        "memoryEnabled": false,
+        "outputFormat": "Text",
+        "timeoutSeconds": 30,
+        "serverUrl": "https://ai-sbservice.syncfusion.com/api/workflow-designer",
+        "credentialRef": ""
+      },
+      "customProps": {},
+      "position": {
+        "x": 1293.383866859675,
+        "y": 138.9802194775799
+      },
+      "size": {
+        "width": 280,
+        "height": 90
+      }
+    },
+    {
+      "id": "AssignEngineer",
+      "stepType": "Custom",
+      "label": "Mark Engineer Unavailable",
+      "customStepId": "assign-engineer",
+      "props": {
+        "actionType": "postgres.assignEngineer",
+        "ticketId": "{{$.nodes[\"SupportTicketWebhook\"].response.ticketId}}"
+      },
+      "customProps": {},
+      "position": {
+        "x": 1647.1100299084194,
+        "y": 139.01501751303715
+      },
+      "size": {
+        "width": 280,
+        "height": 90
+      },
+      "errorHandling": {
+        "retryPolicy": {
+          "enabled": true,
+          "maxAttempts": 4,
+          "delayMs": 400
+        }
+      }
+    },
+    {
+      "id": "NotifyCustomer",
+      "stepType": "Notify",
+      "label": "Email Ticket Assignment",
+      "props": {
+        "channel": "Email",
+        "subject": "Ticket {{$.nodes[\"SupportTicketWebhook\"].response.ticketId}} assigned",
+        "message": "Hello {{$.nodes[\"SupportTicketWebhook\"].response.customerName}}, your support ticket {{$.nodes[\"SupportTicketWebhook\"].response.ticketId}} has been assigned to {{$.nodes.AssignEngineer.response.engineerName}} ({{$.nodes.AssignEngineer.response.engineerId}}).",
+        "to": "{{$.nodes[\"SupportTicketWebhook\"].response.email}}",
+        "cc": ""
+      },
+      "customProps": {},
+      "position": {
+        "x": 1982.748173937118,
+        "y": 286.41599304880424
+      },
+      "size": {
+        "width": 280,
+        "height": 90
+      }
+    },
+    {
+      "id": "TicketCompleted",
+      "stepType": "End",
+      "label": "Ticket Assigned",
+      "props": {
+        "endMessage": "Support ticket assigned successfully."
+      },
+      "customProps": {},
+      "position": {
+        "x": 2324.4156576391647,
+        "y": 288.4257729399204
+      },
+      "size": {
+        "width": 280,
+        "height": 90
+      }
+    },
+    {
+      "id": "EngineersAvailable",
+      "stepType": "Condition",
+      "label": "Engineers Available?",
+      "props": {
+        "conditions": [
+          {
+            "field": "{{$.nodes.GetAvailableEngineers.response.hasEngineers}}",
+            "valueType": "Boolean",
+            "operator": "IsTrue"
+          }
+        ],
+        "conditionLogic": "AND"
+      },
+      "customProps": {},
+      "position": {
+        "x": 971.8141820687908,
+        "y": 302.4942321777344
+      },
+      "size": {
+        "width": 280,
+        "height": 90
+      }
+    },
+    {
+      "id": "NotifyTeamNoEngineers",
+      "stepType": "Notify",
+      "label": "Email Team: No Engineers",
+      "props": {
+        "channel": "Email",
+        "subject": "No engineers available for ticket {{$.nodes[\"SupportTicketWebhook\"].response.ticketId}}",
+        "message": "Ticket {{$.nodes[\"SupportTicketWebhook\"].response.ticketId}} from {{$.nodes[\"SupportTicketWebhook\"].response.customerName}} ({{$.nodes[\"SupportTicketWebhook\"].response.email}}) for the {{$.nodes[\"SupportTicketWebhook\"].response.productTeam}} team could not be assigned: no engineers are available. Query: {{$.nodes[\"SupportTicketWebhook\"].response.query}}",
+        "to": "support@northwind.test",
+        "cc": ""
+      },
+      "customProps": {},
+      "position": {
+        "x": 1301.4229864241402,
+        "y": 475.0908055358268
+      },
+      "size": {
+        "width": 280,
+        "height": 90
+      }
+    },
+    {
+      "id": "TicketUnassigned",
+      "stepType": "End",
+      "label": "No Engineer Available",
+      "props": {
+        "endMessage": "No engineers available for the product team. The team was notified."
+      },
+      "customProps": {},
+      "position": {
+        "x": 1644.100250017303,
+        "y": 475.0712457535942
+      },
+      "size": {
+        "width": 280,
+        "height": 90
+      }
+    }
+  ],
+  "workflowConnections": [
+    {
+      "id": "c1",
+      "sourceStepId": "SupportTicketWebhook",
+      "targetStepId": "GetAvailableEngineers",
+      "sourcePort": "output",
+      "targetPort": "input"
+    },
+    {
+      "id": "c2",
+      "sourceStepId": "GetAvailableEngineers",
+      "targetStepId": "EngineersAvailable",
+      "sourcePort": "output",
+      "targetPort": "input"
+    },
+    {
+      "id": "c3",
+      "sourceStepId": "SelectEngineerAI",
+      "targetStepId": "AssignEngineer",
+      "sourcePort": "output",
+      "targetPort": "input"
+    },
+    {
+      "id": "c4",
+      "sourceStepId": "AssignEngineer",
+      "targetStepId": "NotifyCustomer",
+      "sourcePort": "output",
+      "targetPort": "input"
+    },
+    {
+      "id": "c5",
+      "sourceStepId": "NotifyCustomer",
+      "targetStepId": "TicketCompleted",
+      "sourcePort": "output",
+      "targetPort": "input"
+    },
+    {
+      "id": "c6",
+      "sourceStepId": "EngineersAvailable",
+      "targetStepId": "SelectEngineerAI",
+      "sourcePort": "true",
+      "targetPort": "input"
+    },
+    {
+      "id": "c7",
+      "sourceStepId": "EngineersAvailable",
+      "targetStepId": "NotifyTeamNoEngineers",
+      "sourcePort": "false",
+      "targetPort": "input"
+    },
+    {
+      "id": "c8",
+      "sourceStepId": "NotifyTeamNoEngineers",
+      "targetStepId": "TicketUnassigned",
+      "sourcePort": "output",
+      "targetPort": "input"
+    }
+  ],
+  "stickyNotes": [
+    {
+      "id": "HowToRun",
+      "position": {
+        "x": 682.3926168257432,
+        "y": 122.79337907313806
+      },
+      "size": {
+        "width": 440,
+        "height": 140
+      },
+      "content": "## How to run this workflow\n- Check the AI step's **server URL** in Properties\n- Select **Create Ticket** and submit the form\n- The **ticket webhook** starts the run\n- **Execute** in the toolbar has no ticket, so it stops at the trigger"
+    }
+  ],
+  "id": "support-ticket-routing",
+  "name": "AI Support Ticket Routing"
+}

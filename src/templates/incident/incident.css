@@ -1,0 +1,194 @@
+/* Step cards from the AI incident commander sample, unchanged. */
+.fbk-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: #fff;
+            flex: none;
+            pointer-events: none;
+        }
+
+        .fbk-status-svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .fbk-status--completed {
+            background: #16a34a;
+        }
+
+        .fbk-status--failed {
+            background: #dc2626;
+        }
+
+        .fbk-status--running {
+            background: #4f46e5;
+        }
+
+        .fbk-status--running .fbk-status-svg {
+            animation: fbk-spin 1s linear infinite;
+        }
+
+        @keyframes fbk-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .fbk-card {
+            --fbk-tint: #64748b;
+            --fbk-bg: #ffffff;
+            --fbk-edge: #e3e7ee;
+            box-sizing: border-box;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 12px 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: var(--fbk-bg);
+            border: 1.5px solid var(--fbk-edge);
+            border-top: 5px solid var(--fbk-tint);
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, .10);
+            font-family: system-ui, "Segoe UI", sans-serif;
+            color: #0f172a;
+        }
+
+        .fbk-card--running {
+            --fbk-bg: #f7f7ff;
+            --fbk-edge: #4f46e5;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, .18);
+        }
+
+        .fbk-card--completed {
+            --fbk-bg: #f2fff7;
+            --fbk-edge: #16a34a;
+            box-shadow: 0 4px 14px rgba(22, 163, 74, .18);
+        }
+
+        .fbk-card--failed {
+            --fbk-bg: #fff5f5;
+            --fbk-edge: #dc2626;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, .22);
+        }
+
+        .fbk-card--selected {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .35), 0 10px 24px rgba(37, 99, 235, .28);
+        }
+
+        .fbk-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fbk-tile {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: #fff;
+            border: 1px solid #e3e7ee;
+            color: var(--fbk-tint);
+        }
+
+        .fbk-tile-svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .fbk-kind {
+            flex: 1;
+            min-width: 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .fbk-name {
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.2;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .fbk-desc {
+            font-size: 12px;
+            line-height: 1.35;
+            color: #475569;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+
+        .fbk-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            overflow: hidden;
+            max-height: 48px;
+        }
+
+        .fbk-chip {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #eef1f6;
+            color: #334155;
+            font-size: 11px;
+            font-weight: 600;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .fbk-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding-top: 6px;
+            border-top: 1px solid #e8ecf2;
+        }
+
+        .fbk-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+
+        .fbk-dot--running {
+            background: #4f46e5;
+        }
+
+        .fbk-dot--completed {
+            background: #16a34a;
+        }
+
+        .fbk-dot--failed {
+            background: #dc2626;
+        }
+
+        .fbk-state {
+            flex: 1;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+        }
+    
