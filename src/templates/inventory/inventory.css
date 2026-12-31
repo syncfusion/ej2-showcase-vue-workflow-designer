@@ -1,0 +1,309 @@
+/* Step cards from the inventory sample (styles.css), unchanged. */
+.inv-node {
+  --node-accent: #64748b;
+  --node-soft: #f1f5f9;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #172033;
+  user-select: none;
+}
+
+/* The shape center is the exact center of the diagram node, so left and right ports align through it. */
+.inv-node-shape {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: 2px solid color-mix(in srgb, var(--node-accent) 32%, #d8e1eb);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(22, 34, 51, .12), inset 0 0 0 5px var(--node-soft);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.inv-node--condition .inv-node-shape {
+  width: 66px;
+  height: 94px;
+  border-radius: 33px;
+  background: var(--node-soft);
+  box-shadow: 0 5px 16px rgba(23, 109, 62, .13), inset 0 0 0 5px rgba(255,255,255,.58);
+}
+
+.inv-node--terminal .inv-node-shape {
+  width: 78px;
+  height: 78px;
+  border-width: 3px;
+}
+
+.inv-node-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--node-soft);
+  color: var(--node-accent);
+}
+
+.inv-node--condition .inv-node-icon {
+  width: 44px;
+  height: 44px;
+  background: #fff;
+}
+
+.inv-node-svg {
+  display: block !important;
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  min-height: 23px !important;
+  max-width: 23px !important;
+  max-height: 23px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* Text is outside normal layout and cannot move the shape or the connector ports. */
+.inv-node-copy {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: calc(50% + 49px);
+  width: 150px;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.inv-node--condition .inv-node-copy {
+  top: calc(50% + 55px);
+  width: 126px;
+}
+
+.inv-node-type {
+  margin-bottom: 3px;
+  color: var(--node-accent);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 650;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+
+.inv-node-name {
+  color: #293547;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.inv-node--selected .inv-node-shape {
+  border-color: #2764e7;
+  box-shadow: 0 0 0 4px rgba(39, 100, 231, .16), 0 8px 22px rgba(39, 100, 231, .20), inset 0 0 0 5px var(--node-soft);
+}
+
+.inv-node--running .inv-node-shape {
+  border: 3px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from 0deg, var(--node-accent), #72d4ee, var(--node-accent)) border-box;
+  animation: inv-node-pulse 1.25s ease-in-out infinite;
+}
+
+.inv-node--running .inv-node-icon {
+  animation: inv-node-icon-breathe 1.25s ease-in-out infinite;
+}
+
+.inv-run-orbit {
+  position: absolute;
+  inset: -8px;
+  border: 2px solid color-mix(in srgb, var(--node-accent) 22%, transparent);
+  border-top-color: var(--node-accent);
+  border-radius: inherit;
+  animation: inv-node-spin .85s linear infinite;
+}
+
+.inv-run-orbit i {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--node-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--node-accent) 16%, transparent);
+}
+
+.inv-node--completed .inv-node-shape {
+  border-color: #38a66e;
+  background: #fbfffd;
+  box-shadow: 0 0 0 4px rgba(56, 166, 110, .10), 0 6px 18px rgba(31, 122, 76, .14), inset 0 0 0 5px #edfaf3;
+}
+
+.inv-node--failed .inv-node-shape {
+  border-color: #d64b59;
+  background: #fffdfd;
+  box-shadow: 0 0 0 4px rgba(214, 75, 89, .10), 0 6px 18px rgba(164, 47, 59, .14), inset 0 0 0 5px #fff0f2;
+}
+
+.inv-result {
+  position: absolute;
+  right: -7px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, .18);
+  animation: inv-result-pop .28s cubic-bezier(.2,.9,.3,1.35) both;
+}
+
+.inv-result .inv-node-svg {
+  width: 13px !important;
+  height: 13px !important;
+  min-width: 13px !important;
+  min-height: 13px !important;
+}
+
+.inv-result--success { background: #22a06b; }
+.inv-result--failed { background: #d64555; }
+
+@keyframes inv-node-spin { to { transform: rotate(360deg); } }
+@keyframes inv-node-pulse {
+  0%,100% { box-shadow: 0 0 0 2px rgba(60,112,236,.08), 0 5px 16px rgba(22,34,51,.12); }
+  50% { box-shadow: 0 0 0 7px rgba(60,112,236,.13), 0 9px 24px rgba(60,112,236,.19); }
+}
+@keyframes inv-node-icon-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes inv-result-pop { from { opacity: 0; transform: scale(.35); } to { opacity: 1; transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-node--running .inv-node-shape,
+  .inv-node--running .inv-node-icon,
+  .inv-run-orbit,
+  .inv-result { animation: none; }
+}
+/* Condition running state:
+   keep the capsule stable and animate a circular ring around the icon. */
+.inv-node--condition.inv-node--running .inv-node-shape {
+  border: 2px solid #38a169;
+
+  background: var(--node-soft);
+
+  box-shadow:
+    0 0 0 4px rgba(56, 161, 105, 0.10),
+    0 7px 20px rgba(34, 120, 76, 0.16),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.58);
+
+  animation: inv-condition-pulse 1.35s ease-in-out infinite;
+}
+
+/* Stop the inner icon from scaling on the condition node. */
+.inv-node--condition.inv-node--running .inv-node-icon {
+  animation: none;
+}
+
+/* Convert the existing outer orbit into a circular icon orbit. */
+.inv-node--condition.inv-node--running .inv-run-orbit {
+  inset: auto;
+
+  width: 54px;
+  height: 54px;
+
+  top: 50%;
+  left: 50%;
+
+  box-sizing: border-box;
+
+  border: 2px solid rgba(56, 161, 105, 0.20);
+  border-top-color: #38a169;
+  border-right-color: #38a169;
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  animation:
+    inv-condition-spin 0.9s linear infinite;
+}
+
+/* Position the moving marker on the circular ring. */
+.inv-node--condition.inv-node--running
+  .inv-run-orbit i {
+  top: -4px;
+  left: 50%;
+
+  width: 7px;
+  height: 7px;
+
+  margin-left: -3.5px;
+
+  background: #38a169;
+
+  box-shadow:
+    0 0 0 4px rgba(56, 161, 105, 0.15);
+}
+
+@keyframes inv-condition-spin {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg);
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg);
+  }
+}
+
+@keyframes inv-condition-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px rgba(56, 161, 105, 0.08),
+      0 6px 17px rgba(34, 120, 76, 0.13),
+      inset 0 0 0 5px rgba(255, 255, 255, 0.58);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(56, 161, 105, 0.13),
+      0 9px 24px rgba(34, 120, 76, 0.20),
+      inset 0 0 0 5px rgba(255, 255, 255, 0.68);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inv-node--condition.inv-node--running
+    .inv-node-shape,
+
+  .inv-node--condition.inv-node--running
+    .inv-run-orbit {
+    animation: none;
+  }
+}
+/* Product cards in the shop dialog. */
+.inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; padding: 4px 24px 16px; overflow-y: auto; }
+.inv-product { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px #e4e6ea; background: #fff; }
+.inv-product--selected { box-shadow: inset 0 0 0 2px #283a5e; background: #f7f9fc; }
+.inv-product-icon { font-size: 28px; }
+.inv-product-category { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #5d646e; }
+.inv-product h3 { margin: 0; font-size: 14px; }
+.inv-product-price { font-weight: 700; }

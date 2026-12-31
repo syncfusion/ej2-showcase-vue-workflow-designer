@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 76 1490 344" width="1490" height="344" role="img" aria-labelledby="title desc">
+  <title id="title">Animated branched workflow</title>
+  <desc id="desc">Trigger, AI Analyze and Decision lead to Auto action or Manual review, then Complete. Each connector fills in blue to the next step, which then runs.</desc>
+  <defs>
+    <linearGradient id="ai" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A7BFF"/><stop offset="1" stop-color="#6847D8"/></linearGradient>
+    <linearGradient id="success" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20B981"/><stop offset="1" stop-color="#0D8F62"/></linearGradient>
+    <filter id="cardShadow" x="-25%" y="-40%" width="150%" height="190%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#16324F" flood-opacity=".10"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#16324F" flood-opacity=".06"/>
+    </filter>
+    <style>
+      :root{--ink:#102A43;--muted:#668096;--line:#CEDAE5}
+      text{font-family:"Segoe UI",Inter,Arial,sans-serif;text-rendering:geometricPrecision}
+      .flow{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+      .water{fill:none;stroke:#1E8FFF;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 100;stroke-dashoffset:101;opacity:0}
+      .node{filter:url(#cardShadow);transform-box:fill-box;transform-origin:center}
+      .card{fill:#FFF;stroke:#D9E4ED;stroke-width:1.25}
+      .title{font-size:17px;font-weight:650;letter-spacing:-.2px;fill:var(--ink)}
+      .sub{font-size:12.5px;font-weight:450;fill:var(--muted)}
+      .badge{opacity:0;transform-box:fill-box;transform-origin:center}
+      .spinner{opacity:0;transform-box:fill-box;transform-origin:center}
+      .ring{fill:none;stroke-width:2.5;opacity:0}
+      .spark{transform-box:fill-box;transform-origin:center;animation:spark 2.4s ease-in-out infinite}
+      .n0{animation:n0 18s ease infinite}.p0{animation:p0 18s ease infinite}.sp0{animation:spin .8s linear infinite,sp0 18s ease infinite}.b0{animation:b0 18s ease infinite}
+      .n1{animation:n1 18s ease infinite}.p1{animation:p1 18s ease infinite}.sp1{animation:spin .8s linear infinite,sp1 18s ease infinite}.b1{animation:b1 18s ease infinite}
+      .n2{animation:n2 18s ease infinite}.p2{animation:p2 18s ease infinite}.sp2{animation:spin .8s linear infinite,sp2 18s ease infinite}.b2{animation:b2 18s ease infinite}
+      .n3{animation:n3 18s ease infinite}.p3{animation:p3 18s ease infinite}.sp3{animation:spin .8s linear infinite,sp3 18s ease infinite}.b3{animation:b3 18s ease infinite}
+      .n5{animation:n5 18s ease infinite}.p5{animation:p5 18s ease infinite}.sp5{animation:spin .8s linear infinite,sp5 18s ease infinite}.b5{animation:b5 18s ease infinite}
+      .c0{animation:c0 18s linear infinite}
+      .c1{animation:c1 18s linear infinite}
+      .c2{animation:c2 18s linear infinite}
+      .c3{animation:c3 18s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      @keyframes spark{0%,100%{transform:rotate(-6deg) scale(.92);opacity:.86}50%{transform:rotate(8deg) scale(1.06);opacity:1}}
+      @keyframes n0{0%,0%{transform:none}1%,9%{transform:translateY(-3px)}11%,100%{transform:none}}
+      @keyframes p0{0%,0%{opacity:0}1%,9%{opacity:1}11%,100%{opacity:0}}
+      @keyframes sp0{0%,0%{opacity:0}1%,9%{opacity:1}10%,100%{opacity:0}}
+      @keyframes b0{0%,10%{opacity:0;transform:scale(.7)}11.5%,96%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
+      @keyframes n1{0%,20%{transform:none}21%,29%{transform:translateY(-3px)}31%,100%{transform:none}}
+      @keyframes p1{0%,20%{opacity:0}21%,29%{opacity:1}31%,100%{opacity:0}}
+      @keyframes sp1{0%,20%{opacity:0}21%,29%{opacity:1}30%,100%{opacity:0}}
+      @keyframes b1{0%,30%{opacity:0;transform:scale(.7)}31.5%,96%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
+      @keyframes n2{0%,40%{transform:none}41%,49%{transform:translateY(-3px)}51%,100%{transform:none}}
+      @keyframes p2{0%,40%{opacity:0}41%,49%{opacity:1}51%,100%{opacity:0}}
+      @keyframes sp2{0%,40%{opacity:0}41%,49%{opacity:1}50%,100%{opacity:0}}
+      @keyframes b2{0%,50%{opacity:0;transform:scale(.7)}51.5%,96%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
+      @keyframes n3{0%,60%{transform:none}61%,69%{transform:translateY(-3px)}71%,100%{transform:none}}
+      @keyframes p3{0%,60%{opacity:0}61%,69%{opacity:1}71%,100%{opacity:0}}
+      @keyframes sp3{0%,60%{opacity:0}61%,69%{opacity:1}70%,100%{opacity:0}}
+      @keyframes b3{0%,70%{opacity:0;transform:scale(.7)}71.5%,96%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
+      @keyframes n5{0%,80%{transform:none}81%,89%{transform:translateY(-3px)}91%,100%{transform:none}}
+      @keyframes p5{0%,80%{opacity:0}81%,89%{opacity:1}91%,100%{opacity:0}}
+      @keyframes sp5{0%,80%{opacity:0}81%,89%{opacity:1}90%,100%{opacity:0}}
+      @keyframes b5{0%,90%{opacity:0;transform:scale(.7)}91.5%,96%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
+      @keyframes c0{0%,12%{stroke-dashoffset:101;opacity:1;animation-timing-function:ease-in-out}19.5%,96%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+      @keyframes c1{0%,32%{stroke-dashoffset:101;opacity:1;animation-timing-function:ease-in-out}39.5%,96%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+      @keyframes c2{0%,52%{stroke-dashoffset:101;opacity:1;animation-timing-function:ease-in-out}59.5%,96%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+      @keyframes c3{0%,72%{stroke-dashoffset:101;opacity:1;animation-timing-function:ease-in-out}79.5%,96%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+      @media(prefers-reduced-motion:reduce){*{animation:none!important}.badge{opacity:1}.water{opacity:0}}
+    </style>
+  </defs>
+  <g aria-hidden="true" fill="none">
+    <path class="flow" d="M262 240H338"/>
+    <path class="flow" d="M558 240H634"/>
+    <path class="flow" d="M854 212H878C896 212 902 202 902 184V174C902 158 912 152 932 152H950"/>
+    <path class="flow" d="M1170 152H1194C1212 152 1218 164 1218 184V210C1218 230 1226 240 1246 240"/>
+    <path class="flow" d="M854 268H878C896 268 902 278 902 296V306C902 322 912 328 932 328H950"/>
+    <path class="flow" d="M1170 328H1194C1212 328 1218 316 1218 296V270C1218 250 1226 240 1246 240"/>
+    <path class="water c0" d="M262 240H338" pathLength="100"/>
+    <path class="water c1" d="M558 240H634" pathLength="100"/>
+    <path class="water c2" d="M854 212H878C896 212 902 202 902 184V174C902 158 912 152 932 152H950" pathLength="100"/>
+    <path class="water c3" d="M1170 152H1194C1212 152 1218 164 1218 184V210C1218 230 1226 240 1246 240" pathLength="100"/>
+  </g>
+  <g transform="translate(42 184)"><g class="node n0">
+    <rect class="card" width="220" height="112" rx="20"/>
+    <rect class="ring p0" x="-1" y="-1" width="222" height="114" rx="21" stroke="#1687EA"/>
+    <rect x="18" y="30" width="48" height="48" rx="14" fill="#EAF5FF"/><path d="M31 54h20m-7-7 7 7-7 7" fill="none" stroke="#0B78D0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="title" x="80" y="48">Trigger</text><text class="sub" x="80" y="70">New request</text>
+    <g class="spinner sp0"><circle cx="196" cy="92" r="8" fill="#fff" stroke="#DCE8F2" stroke-width="2"/><path d="M196 84A8 8 0 0 1 204 92" fill="none" stroke="#1687EA" stroke-width="2" stroke-linecap="round"/></g>
+    <g class="badge b0"><circle cx="196" cy="92" r="9" fill="#10966A"/><path d="m192 92 3 3 5-6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g></g>
+  <g transform="translate(338 184)"><g class="node n1">
+    <rect class="card" width="220" height="112" rx="20"/>
+    <rect class="ring p1" x="-1" y="-1" width="222" height="114" rx="21" stroke="#7655D9"/>
+    <rect x="18" y="30" width="48" height="48" rx="14" fill="#F1EDFF"/><g class="spark"><path d="M42 36c2.2 9.4 6.2 13.4 15.6 15.6-9.4 2.2-13.4 6.2-15.6 15.6-2.2-9.4-6.2-13.4-15.6-15.6 9.4-2.2 13.4-6.2 15.6-15.6z" fill="url(#ai)"/><path d="M57 34c.8 3.5 2.3 5 5.8 5.8-3.5.8-5 2.3-5.8 5.8-.8-3.5-2.3-5-5.8-5.8 3.5-.8 5-2.3 5.8-5.8z" fill="#A88EFF"/></g>
+    <text class="title" x="80" y="48">AI Analyze</text><text class="sub" x="80" y="70">Understand input</text>
+    <g class="spinner sp1"><circle cx="196" cy="92" r="8" fill="#fff" stroke="#DCE8F2" stroke-width="2"/><path d="M196 84A8 8 0 0 1 204 92" fill="none" stroke="#1687EA" stroke-width="2" stroke-linecap="round"/></g>
+    <g class="badge b1"><circle cx="196" cy="92" r="9" fill="#10966A"/><path d="m192 92 3 3 5-6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g></g>
+  <g transform="translate(634 184)"><g class="node n2">
+    <rect class="card" width="220" height="112" rx="20"/>
+    <rect class="ring p2" x="-1" y="-1" width="222" height="114" rx="21" stroke="#E97024"/>
+    <rect x="18" y="30" width="48" height="48" rx="14" fill="#FFF2E8"/><path d="m42 37 17 17-17 17-17-17z" fill="#EF731F"/><path d="M35 54h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <text class="title" x="80" y="48">Decision</text><text class="sub" x="80" y="70">Choose route</text>
+    <g class="spinner sp2"><circle cx="196" cy="92" r="8" fill="#fff" stroke="#DCE8F2" stroke-width="2"/><path d="M196 84A8 8 0 0 1 204 92" fill="none" stroke="#1687EA" stroke-width="2" stroke-linecap="round"/></g>
+    <g class="badge b2"><circle cx="196" cy="92" r="9" fill="#10966A"/><path d="m192 92 3 3 5-6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g></g>
+  <g transform="translate(950 96)"><g class="node n3">
+    <rect class="card" width="220" height="112" rx="20"/>
+    <rect class="ring p3" x="-1" y="-1" width="222" height="114" rx="21" stroke="#1687EA"/>
+    <rect x="18" y="30" width="48" height="48" rx="14" fill="#EAF5FF"/><path d="M30 45h24v20h-24zm5-5h14v5M36 55h12" fill="none" stroke="#0B78D0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="title" x="80" y="48">Auto action</text><text class="sub" x="80" y="70">Selected route</text>
+    <g class="spinner sp3"><circle cx="196" cy="92" r="8" fill="#fff" stroke="#DCE8F2" stroke-width="2"/><path d="M196 84A8 8 0 0 1 204 92" fill="none" stroke="#1687EA" stroke-width="2" stroke-linecap="round"/></g>
+    <g class="badge b3"><circle cx="196" cy="92" r="9" fill="#10966A"/><path d="m192 92 3 3 5-6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g></g>
+  <g transform="translate(950 272)"><g class="node">
+    <rect class="card" width="220" height="112" rx="20"/>
+    <rect x="18" y="30" width="48" height="48" rx="14" fill="#FFF2E8"/><circle cx="42" cy="54" r="14" fill="none" stroke="#EF731F" stroke-width="2.3"/><path d="M42 45v11m0 6v1" stroke="#EF731F" stroke-width="2.4" stroke-linecap="round"/>
+    <text class="title" x="80" y="48">Manual review</text><text class="sub" x="80" y="70">Alternate route</text>
+  </g></g>
+  <g transform="translate(1246 184)"><g class="node n5">
+    <rect class="card" width="220" height="112" rx="20"/>
+    <rect class="ring p5" x="-1" y="-1" width="222" height="114" rx="21" stroke="#10966A"/>
+    <rect x="18" y="30" width="48" height="48" rx="14" fill="#E9F8F2"/><circle cx="42" cy="54" r="15" fill="url(#success)"/><path d="m35 54 5 5 10-11" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="title" x="80" y="48">Complete</text><text class="sub" x="80" y="70">Result ready</text>
+    <g class="spinner sp5"><circle cx="196" cy="92" r="8" fill="#fff" stroke="#DCE8F2" stroke-width="2"/><path d="M196 84A8 8 0 0 1 204 92" fill="none" stroke="#1687EA" stroke-width="2" stroke-linecap="round"/></g>
+    <g class="badge b5"><circle cx="196" cy="92" r="9" fill="#10966A"/><path d="m192 92 3 3 5-6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g></g>
+</svg>

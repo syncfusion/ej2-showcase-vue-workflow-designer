@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "1.0",
+  "workflowSteps": [
+    {
+      "id": "InventoryOrderWebhook",
+      "stepType": "WebhookTrigger",
+      "label": "Order Submitted",
+      "props": {
+        "path": "orders/placed",
+        "method": "POST",
+        "authMode": "None",
+        "responseMode": "Immediate",
+        "responseCode": 202,
+        "responseBody": "{ \"message\": \"Order submitted for workflow validation.\" }",
+        "payloadSchema": [
+          {
+            "name": "orderId",
+            "label": "Order ID",
+            "type": "TextBox",
+            "required": true
+          },
+          {
+            "name": "customerName",
+            "label": "Customer name",
+            "type": "TextBox",
+            "required": true
+          },
+          {
+            "name": "customerEmail",
+            "label": "Customer email",
+            "type": "Email",
+            "required": true
+          },
+          {
+            "name": "items",
+            "label": "Items (JSON)",
+            "type": "TextArea",
+            "required": true
+          }
+        ]
+      },
+      "customProps": {},
+      "position": {
+        "x": 109,
+        "y": 254.0277862548828
+      },
+      "size": {
+        "width": 118,
+        "height": 104
+      }
+    },
+    {
+      "id": "GetInventory",
+      "stepType": "ApiRequest",
+      "label": "Get Current Inventory",
+      "props": {
+        "method": "GET",
+        "url": "__INVENTORY_API__/api/orders/{{$.nodes[\"InventoryOrderWebhook\"].response.orderId}}/inventory",
+        "authRef": "",
+        "queryParams": [],
+        "headers": []
+      },
+      "customProps": {},
+      "position": {
+        "x": 357,
+        "y": 254.0277862548828
+      },
+      "size": {
+        "width": 118,
+        "height": 104
+      },
+      "errorHandling": {
+        "retryPolicy": {
+          "enabled": true,
+          "maxAttempts": 4,
+          "delayMs": 400
+        }
+      }
+    },
+    {
+      "id": "ValidateOrder",
+      "stepType": "ApiRequest",
+      "label": "Validate Ordered Quantities",
+      "props": {
+        "method": "POST",
+        "url": "__INVENTORY_API__/api/orders/{{$.nodes[\"InventoryOrderWebhook\"].response.orderId}}/validate",
+        "bodyType": "Json",
+        "authRef": "",
+        "queryParams": [],
+        "headers": [],
+        "body": ""
+      },
+      "customProps": {},
+      "position": {
+        "x": 605,
+        "y": 254.0277862548828
+      },
+      "size": {
+        "width": 118,
+        "height": 104
+      },
+      "errorHandling": {
+        "retryPolicy": {
+          "enabled": true,
+          "maxAttempts": 4,
+          "delayMs": 400
+        }
+      }
+    },
+    {
+      "id": "StockAvailable",
+      "stepType": "Condition",
+      "label": "All Items Available?",
+      "props": {
+        "conditions": [
+          {
+            "field": "{{$.nodes['ValidateOrder'].response.body.Valid}}",
+            "valueType": "Boolean",
+            "operator": "IsTrue"
+          }
+        ],
+        "conditionLogic": "AND"
+      },
+      "customProps": {},
+      "position": {
+        "x": 850,
+        "y": 254.0277862548828
+      },
+      "size": {
+        "width": 112,
+        "height": 108
+      }
+    },
+    {
+      "id": "CommitInventory",
+      "stepType": "ApiRequest",
+      "label": "Reduce Inventory",
+      "props": {
+        "method": "POST",
+        "url": "__INVENTORY_API__/api/orders/{{$.nodes[\"InventoryOrderWebhook\"].response.orderId}}/commit",
+        "bodyType": "Json",
+        "authRef": "",
+        "queryParams": [],
+        "headers": [],
+        "body": ""
+      },
+      "customProps": {},
+      "position": {
+        "x": 1095,
+        "y": 158.29918105381017
+      },
+      "size": {
+        "width": 118,
+        "height": 104
+      },
+      "errorHandling": {
+        "retryPolicy": {
+          "enabled": true,
+          "maxAttempts": 4,
+          "delayMs": 400
+        }
+      }
+    },
+    {
+      "id": "SuccessEmail",
+      "stepType": "Notify",
+      "label": "Email Order Confirmation",
+      "props": {
+        "channel": "Email",
+        "target": "{{$.nodes[\"InventoryOrderWebhook\"].response.customerEmail}}",
+        "subject": "Order {{$.nodes[\"InventoryOrderWebhook\"].response.orderId}} confirmed",
+        "message": "Hello {{$.nodes[\"InventoryOrderWebhook\"].response.customerName}}, order {{$.nodes[\"InventoryOrderWebhook\"].response.orderId}} was placed successfully and inventory was updated.",
+        "to": "{{$.nodes[\"InventoryOrderWebhook\"].response.customerEmail}}",
+        "cc": ""
+      },
+      "customProps": {},
+      "position": {
+        "x": 1344.1735940970023,
+        "y": 157.6463692478146
+      },
+      "size": {
+        "width": 118,
+        "height": 104
+      }
+    },
+    {
+      "id": "UnavailableEmail",
+      "stepType": "Notify",
+      "label": "Email Stock Issue",
+      "props": {
+        "channel": "Email",
+        "target": "{{$.nodes[\"InventoryOrderWebhook\"].response.customerEmail}}",
+        "subject": "Order {{$.nodes[\"InventoryOrderWebhook\"].response.orderId}} needs changes",
+        "message": "Hello {{$.nodes[\"InventoryOrderWebhook\"].response.customerName}}, the order was not placed. {{$.nodes.ValidateOrder.response.body.unavailableSummary}}. Inventory was not changed.",
+        "to": "{{$.nodes[\"InventoryOrderWebhook\"].response.customerEmail}}",
+        "cc": ""
+      },
+      "customProps": {},
+      "position": {
+        "x": 1095,
+        "y": 340.0277862548828
+      },
+      "size": {
+        "width": 118,
+        "height": 104
+      }
+    },
+    {
+      "id": "OrderCompleted",
+      "stepType": "End",
+      "label": "Order Completed",
+      "props": {
+        "endMessage": "Order confirmed and inventory updated."
+      },
+      "customProps": {},
+      "position": {
+        "x": 1591,
+        "y": 158.0277862548828
+      },
+      "size": {
+        "width": 118,
+        "height": 104
+      }
+    },
+    {
+      "id": "OrderRejected",
+      "stepType": "End",
+      "label": "Order Rejected",
+      "props": {
+        "endMessage": "Order rejected. Inventory was not changed."
+      },
+      "customProps": {},
+      "position": {
+        "x": 1343,
+        "y": 340.0277862548828
+      },
+      "size": {
+        "width": 118,
+        "height": 104
+      }
+    }
+  ],
+  "workflowConnections": [
+    {
+      "id": "c1",
+      "sourceStepId": "InventoryOrderWebhook",
+      "targetStepId": "GetInventory",
+      "sourcePort": "output",
+      "targetPort": "input"
+    },
+    {
+      "id": "c2",
+      "sourceStepId": "GetInventory",
+      "targetStepId": "ValidateOrder",
+      "sourcePort": "output",
+      "targetPort": "input"
+    },
+    {
+      "id": "c3",
+      "sourceStepId": "ValidateOrder",
+      "targetStepId": "StockAvailable",
+      "sourcePort": "output",
+      "targetPort": "input"
+    },
+    {
+      "id": "c4",
+      "sourceStepId": "StockAvailable",
+      "targetStepId": "CommitInventory",
+      "sourcePort": "true",
+      "targetPort": "input"
+    },
+    {
+      "id": "c5",
+      "sourceStepId": "StockAvailable",
+      "targetStepId": "UnavailableEmail",
+      "sourcePort": "false",
+      "targetPort": "input"
+    },
+    {
+      "id": "c6",
+      "sourceStepId": "CommitInventory",
+      "targetStepId": "SuccessEmail",
+      "sourcePort": "output",
+      "targetPort": "input"
+    },
+    {
+      "id": "c7",
+      "sourceStepId": "SuccessEmail",
+      "targetStepId": "OrderCompleted",
+      "sourcePort": "output",
+      "targetPort": "input"
+    },
+    {
+      "id": "c8",
+      "sourceStepId": "UnavailableEmail",
+      "targetStepId": "OrderRejected",
+      "sourcePort": "output",
+      "targetPort": "input"
+    }
+  ],
+  "stickyNotes": [
+    {
+      "id": "HowToRun",
+      "position": {
+        "x": 520.77,
+        "y": 92.03
+      },
+      "size": {
+        "width": 400,
+        "height": 140
+      },
+      "style": {
+        "fill": "#fff4b8",
+        "strokeWidth": 1,
+        "cornerRadius": 4
+      },
+      "content": "## How to run this workflow\n- Select **Place Order** and submit an order\n- The **order webhook** starts the run\n- Stock is checked, then **reduced** or the order is **rejected**\n- **Execute** in the toolbar has no order, so it stops at the trigger"
+    }
+  ],
+  "id": "ecommerce-inventory-maintenance",
+  "name": "E-Commerce Inventory Validation and Fulfillment"
+}
